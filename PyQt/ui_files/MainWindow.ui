@@ -491,20 +491,26 @@ border-radius: 0px;</string>
      <x>0</x>
      <y>0</y>
      <width>1382</width>
-     <height>21</height>
+     <height>22</height>
     </rect>
    </property>
-   <widget class="QMenu" name="menuClasificar">
+   <widget class="QMenu" name="menuArchivo">
+    <property name="tearOffEnabled">
+     <bool>false</bool>
+    </property>
     <property name="title">
-     <string>Archivo</string>
+     <string>📁 Archivo</string>
+    </property>
+    <property name="separatorsCollapsible">
+     <bool>false</bool>
+    </property>
+    <property name="toolTipsVisible">
+     <bool>false</bool>
     </property>
     <addaction name="actionDesde_Movil"/>
     <addaction name="actionClasificar"/>
-    <addaction name="actionPendientes"/>
-    <addaction name="actionClasificados"/>
     <addaction name="separator"/>
-    <addaction name="actionConfiguracion"/>
-    <addaction name="actionAutodiagnostico"/>
+    <addaction name="actionBiblioteca"/>
     <addaction name="separator"/>
     <addaction name="actionBackup"/>
     <addaction name="separator"/>
@@ -512,11 +518,15 @@ border-radius: 0px;</string>
    </widget>
    <widget class="QMenu" name="menuMapa">
     <property name="title">
-     <string>Mapa</string>
+     <string>🗺️ Mapas</string>
     </property>
     <widget class="QMenu" name="menuGenerar_mapa">
      <property name="title">
       <string>Generar mapa</string>
+     </property>
+     <property name="icon">
+      <iconset>
+       <normaloff>../assets/conocimiento.png</normaloff>../assets/conocimiento.png</iconset>
      </property>
      <addaction name="actionGenera_Mapa_de_Fotos"/>
      <addaction name="actionGenerar_Mapa_de_Grupos"/>
@@ -529,40 +539,45 @@ border-radius: 0px;</string>
    </widget>
    <widget class="QMenu" name="menuVista">
     <property name="title">
-     <string>Vista</string>
+     <string>👁️ Ver</string>
     </property>
     <addaction name="actionPrincipal"/>
     <addaction name="actionClasificacion"/>
     <addaction name="actionEstadistica"/>
    </widget>
-   <widget class="QMenu" name="menuAgrupar">
+   <widget class="QMenu" name="menuBiblioteca">
     <property name="title">
-     <string>Gestor de</string>
+     <string>📚 Biblioteca</string>
     </property>
-    <widget class="QMenu" name="menuUbicaci_n_2">
-     <property name="title">
-      <string>Ubicación</string>
-     </property>
-     <addaction name="actionCrear_Ubicacion"/>
-     <addaction name="actionModificar_Ubicacion"/>
-    </widget>
+    <addaction name="actionPendientes"/>
+    <addaction name="actionClasificados"/>
+    <addaction name="separator"/>
     <addaction name="actionGestion_Grupo"/>
-    <addaction name="menuUbicaci_n_2"/>
+    <addaction name="separator"/>
+    <addaction name="actionCrear_Ubicacion"/>
+    <addaction name="actionModificar_Ubicacion"/>
+    <addaction name="separator"/>
     <addaction name="actionProvincias"/>
    </widget>
    <widget class="QMenu" name="menuHerramientas">
     <property name="title">
-     <string>Herramientas</string>
+     <string>🛠️ Herramientas</string>
     </property>
-    <addaction name="actionBiblioteca"/>
+    <addaction name="actionConfiguracion"/>
+    <addaction name="separator"/>
+    <addaction name="actionAutodiagnostico"/>
    </widget>
-   <addaction name="menuClasificar"/>
+   <addaction name="menuArchivo"/>
+   <addaction name="menuBiblioteca"/>
    <addaction name="menuMapa"/>
-   <addaction name="menuAgrupar"/>
    <addaction name="menuVista"/>
    <addaction name="menuHerramientas"/>
   </widget>
   <action name="actionMapa_Fotos">
+   <property name="icon">
+    <iconset>
+     <normaloff>../assets/fotografo.png</normaloff>../assets/fotografo.png</iconset>
+   </property>
    <property name="text">
     <string>Mapa de Fotos</string>
    </property>
@@ -571,6 +586,10 @@ border-radius: 0px;</string>
    </property>
   </action>
   <action name="actionMapa_Grupo">
+   <property name="icon">
+    <iconset>
+     <normaloff>../assets/grupo.png</normaloff>../assets/grupo.png</iconset>
+   </property>
    <property name="text">
     <string>Mapa de Grupos</string>
    </property>
@@ -599,6 +618,10 @@ border-radius: 0px;</string>
    </property>
   </action>
   <action name="actionDesde_Movil">
+   <property name="icon">
+    <iconset>
+     <normaloff>../assets/telefono-inteligente.png</normaloff>../assets/telefono-inteligente.png</iconset>
+   </property>
    <property name="text">
     <string>Importar desde móvil</string>
    </property>
@@ -607,6 +630,10 @@ border-radius: 0px;</string>
    </property>
   </action>
   <action name="actionClasificar">
+   <property name="icon">
+    <iconset>
+     <normaloff>../assets/torre-de-pc.png</normaloff>../assets/torre-de-pc.png</iconset>
+   </property>
    <property name="text">
     <string>Importar desde PC</string>
    </property>
@@ -625,6 +652,10 @@ border-radius: 0px;</string>
    </property>
   </action>
   <action name="actionSalir_3">
+   <property name="icon">
+    <iconset>
+     <normaloff>../assets/salida.png</normaloff>../assets/salida.png</iconset>
+   </property>
    <property name="text">
     <string>Salir</string>
    </property>
@@ -633,6 +664,10 @@ border-radius: 0px;</string>
    </property>
   </action>
   <action name="actionPendientes">
+   <property name="icon">
+    <iconset>
+     <normaloff>../assets/fecha-limite.png</normaloff>../assets/fecha-limite.png</iconset>
+   </property>
    <property name="text">
     <string>Pendientes de clasificar</string>
    </property>
@@ -646,6 +681,10 @@ border-radius: 0px;</string>
    </property>
   </action>
   <action name="actionConfiguracion">
+   <property name="icon">
+    <iconset>
+     <normaloff>../assets/configuracion-web.png</normaloff>../assets/configuracion-web.png</iconset>
+   </property>
    <property name="text">
     <string>Configuración</string>
    </property>
@@ -654,6 +693,10 @@ border-radius: 0px;</string>
    </property>
   </action>
   <action name="actionPrincipal">
+   <property name="icon">
+    <iconset>
+     <normaloff>../assets/casa.png</normaloff>../assets/casa.png</iconset>
+   </property>
    <property name="text">
     <string>Principal</string>
    </property>
@@ -662,6 +705,10 @@ border-radius: 0px;</string>
    </property>
   </action>
   <action name="actionClasificacion">
+   <property name="icon">
+    <iconset>
+     <normaloff>../assets/etiqueta-de-precio.png</normaloff>../assets/etiqueta-de-precio.png</iconset>
+   </property>
    <property name="text">
     <string>Clasificación</string>
    </property>
@@ -670,6 +717,10 @@ border-radius: 0px;</string>
    </property>
   </action>
   <action name="actionEstadistica">
+   <property name="icon">
+    <iconset>
+     <normaloff>../assets/beneficios.png</normaloff>../assets/beneficios.png</iconset>
+   </property>
    <property name="text">
     <string>Estadística</string>
    </property>
@@ -683,6 +734,10 @@ border-radius: 0px;</string>
    </property>
   </action>
   <action name="actionGestion_Grupo">
+   <property name="icon">
+    <iconset>
+     <normaloff>../assets/grupo.png</normaloff>../assets/grupo.png</iconset>
+   </property>
    <property name="text">
     <string>Grupos</string>
    </property>
@@ -712,51 +767,91 @@ border-radius: 0px;</string>
    </property>
   </action>
   <action name="actionCrear_Ubicacion">
+   <property name="icon">
+    <iconset>
+     <normaloff>../assets/carpeta.png</normaloff>../assets/carpeta.png</iconset>
+   </property>
    <property name="text">
     <string>Crear Ubicación</string>
    </property>
   </action>
   <action name="actionModificar_Ubicacion">
+   <property name="icon">
+    <iconset>
+     <normaloff>../assets/lapiz-3d.png</normaloff>../assets/lapiz-3d.png</iconset>
+   </property>
    <property name="text">
     <string>Modificar Ubicación</string>
    </property>
   </action>
   <action name="actionGenera_Mapa_de_Fotos">
+   <property name="icon">
+    <iconset>
+     <normaloff>../assets/fotografo.png</normaloff>../assets/fotografo.png</iconset>
+   </property>
    <property name="text">
     <string>Genera Mapa de Fotos</string>
    </property>
   </action>
   <action name="actionGenerar_Mapa_de_Grupos">
+   <property name="icon">
+    <iconset>
+     <normaloff>../assets/grupo.png</normaloff>../assets/grupo.png</iconset>
+   </property>
    <property name="text">
     <string>Generar Mapa de Grupos</string>
    </property>
   </action>
   <action name="actionAutodiagnostico">
+   <property name="icon">
+    <iconset>
+     <normaloff>../assets/analitico.png</normaloff>../assets/analitico.png</iconset>
+   </property>
    <property name="text">
     <string>Diagnóstico</string>
    </property>
   </action>
   <action name="actionBackup">
+   <property name="icon">
+    <iconset>
+     <normaloff>../assets/disco.png</normaloff>../assets/disco.png</iconset>
+   </property>
    <property name="text">
     <string>Gestión de Backup</string>
    </property>
   </action>
   <action name="actionMapa_de_Provincias">
+   <property name="icon">
+    <iconset>
+     <normaloff>../assets/provincia.png</normaloff>../assets/provincia.png</iconset>
+   </property>
    <property name="text">
     <string>Mapa de Provincias</string>
    </property>
   </action>
   <action name="actionProvincias">
+   <property name="icon">
+    <iconset>
+     <normaloff>../assets/provincia.png</normaloff>../assets/provincia.png</iconset>
+   </property>
    <property name="text">
     <string>Provincias</string>
    </property>
   </action>
   <action name="actionClasificados">
+   <property name="icon">
+    <iconset>
+     <normaloff>../assets/comprobado.png</normaloff>../assets/comprobado.png</iconset>
+   </property>
    <property name="text">
     <string>Clasificados</string>
    </property>
   </action>
   <action name="actionBiblioteca">
+   <property name="icon">
+    <iconset>
+     <normaloff>../assets/exportar-archivo.png</normaloff>../assets/exportar-archivo.png</iconset>
+   </property>
    <property name="text">
     <string>Importar/Exportar</string>
    </property>
