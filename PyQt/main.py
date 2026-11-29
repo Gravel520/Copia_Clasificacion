@@ -1089,20 +1089,23 @@ class MapaWindow(QMainWindow):
         self.hilo_importacion.start()
 
     def exportacion_finalizada(self, ok, mensaje):
+        self.dialogo_transferencia.habilitar_botones(True)        
         if mensaje == "CANCELADO":
             QMessageBox.information(self, "Exportación", "Operación cancelada por el usuario.")
+            self.dialogo_transferencia.inicializando_barras_label()
             return
         
         if ok:
-            self.dialogo_transferencia.habilitar_botones(True)
             QMessageBox.information(self, "Exportación", "Biblioteca exportada correctamente.")
 
         else:
             QMessageBox.critical(self, "Error", mensaje)
 
     def importacion_finalizada(self, ok, mensaje):
+        self.dialogo_transferencia.habilitar_botones(True)        
         if mensaje == "CANCELADO":
             QMessageBox.information(self, "Importación", "Operación cancelada por el usuario.")
+            self.dialogo_transferencia.inicializando_barras_label()
             return
         
         if ok:
@@ -1110,7 +1113,6 @@ class MapaWindow(QMainWindow):
 
             self.generar_mapa_manual()
             self.iniciar_generacion_mapa_grupos()
-            self.dialogo_transferencia.habilitar_botones(True)
 
             QMessageBox.information(self, "Importación", "Biblioteca importada correctamente.")
 
@@ -1143,7 +1145,7 @@ class MapaWindow(QMainWindow):
 
         self.dialogo_transferencia.actualizar_estado("Cancelando...")
 
-        self.dialogo_transferencia.habilitar_botones(True)
+        self.dialogo_transferencia.modo_cancelando()
 
     # ============================================================
     # Abrir cuadro de diálogo de gestor de provincias

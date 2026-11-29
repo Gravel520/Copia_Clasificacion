@@ -33,11 +33,6 @@ class ExportadorBiblioteca(QObject):
 
     def __init__(self, ruta_biblioteca, ruta_json, ruta_cache, ruta_grupos, ruta_miniaturas, destino_fbk):
         super().__init__()
-
-        self.progreso_metadatos_actual = 0
-        self.progreso_miniaturas_actual = 0
-        self.progreso_fotos_actual = 0
-
         self.ruta_biblioteca = ruta_biblioteca
         self.ruta_json = ruta_json
         self.ruta_cache = ruta_cache
@@ -94,8 +89,6 @@ class ExportadorBiblioteca(QObject):
                     )
 
                 self.progreso_metadatos.emit(100)
-
-                self.progreso_metadatos_actual = 100
 
                 self.total_miniaturas = sum(len(files) for _, _, files in os.walk(self.ruta_miniaturas))
 
@@ -190,8 +183,6 @@ class ExportadorBiblioteca(QObject):
         self.miniaturas_copiadas += 1
 
         porcentaje = int(self.miniaturas_copiadas * 100 / self.total_miniaturas)
-
-        self.progreso_miniaturas_actual = (porcentaje)
 
         self.progreso_miniaturas.emit(porcentaje)
         self.actualizar_tiempo_restante()

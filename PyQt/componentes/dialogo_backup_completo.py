@@ -42,7 +42,6 @@ class DialogoTransferencia(QDialog):
         self.lbl_estado = QLabel("Esperando...")
         self.lbl_estado.setStyleSheet(css_style)
         self.lbl_archivo = QLabel("")
-        #self.lbl_archivo.setStyleSheet(css_style)
         self.lbl_tiempo = QLabel("Tiempo restante: --:--")
         self.lbl_tiempo.setStyleSheet(css_style)
 
@@ -144,6 +143,23 @@ class DialogoTransferencia(QDialog):
 
     def cancelar_operacion(self):
         self.cancelarSolicitado.emit()
+
+    def modo_cancelando(self):
+        self.btn_exportar.setEnabled(False)
+        self.btn_importar.setEnabled(False)
+        self.btn_cerrar.setEnabled(False)
+        self.btn_cancelar.setEnabled(False)
+
+    def inicializando_barras_label(self):
+        self.actualizar_metadatos(0)
+        self.actualizar_miniaturas(0)
+        self.actualizar_fotos(0)
+        self.actualizar_comprension(0)
+        self.actualizar_descomprension(0)
+
+        self.lbl_estado.setText("Esperando...")
+        self.lbl_archivo.setText("")
+        self.lbl_tiempo.setText("Tiempo restante: --:--")
 
     def habilitar_botones(self, valor):
         self.btn_exportar.setEnabled(valor)

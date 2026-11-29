@@ -80,7 +80,6 @@ class ImportadorBiblioteca(QObject):
                         porcentaje = int((i + 1) * 100 / total_zip)
 
                         self.progreso_descompresion.emit(porcentaje)
-                        print("ZIP: ", porcentaje)
 
                         self.actualizar_tiempo_restante()
 
@@ -227,9 +226,6 @@ class ImportadorBiblioteca(QObject):
             porcentaje = int(self.fotos_importadas * 100 / self.total_fotos)
 
             self.progreso_fotos.emit(porcentaje)
-            print("FOTOS: ", 
-                  self.fotos_importadas,
-                  self.total_fotos)
 
         self.archivo_actual.emit(os.path.basename(ruta))
 
@@ -242,9 +238,6 @@ class ImportadorBiblioteca(QObject):
             porcentaje = int(self.miniaturas_importadas * 100 / self.total_miniaturas)
 
             self.progreso_miniaturas.emit(porcentaje)
-            print("MINIATURAS: ", 
-                  self.miniaturas_importadas,
-                  self.total_miniaturas)
 
         self.archivo_actual.emit(os.path.basename(ruta))
 
